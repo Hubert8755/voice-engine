@@ -1,0 +1,39 @@
+voice-engine uses the work of these projects. All are free to use.
+
+MeanVC2 (https://github.com/ASLP-lab/MeanVC2), Apache-2.0 per its README and model card.
+  Guobin Ma, Yuxuan Xia, Yuepeng Jiang, Dake Guo, Hanke Xie, Jingbin Hu, Yanbo Wang, Lei Xie, Pengcheng Zhu.
+  The conversion models (speech encoder, decoder, vocoder) and the streaming procedure in
+  src/voice_engine/stream.py come from this project.
+
+kiarina/meanvc2_onnx (https://github.com/kiarina/meanvc2_onnx), Apache-2.0.
+  The ONNX wrappers in tools/export_onnx.py (Fbank, DiTStep, Vocos) and the structure of the
+  host loop come from this project.
+
+Speaker encoder (models/speaker/speaker.int8.onnx), Creative Commons Attribution-ShareAlike 3.0.
+  Microsoft UniSpeech WavLM-Large speaker-verification model, exported to ONNX by kiarina
+  (https://huggingface.co/kiarina/MeanVC2-ONNX). If you distribute this file, you must give
+  credit and use the same license for it.
+
+GTCRN (https://github.com/Xiaobin-Rong/gtcrn), MIT. Xiaobin Rong and others.
+  The noise filter models/noise/gtcrn_simple.onnx, from the k2-fsa/sherpa-onnx releases.
+  Only tools/train_voice.py uses it.
+
+Vocos (MIT), WeNet (Apache-2.0), WavLM (MIT), ONNX Runtime (MIT), PortAudio and python-sounddevice (MIT).
+
+Qt for Python (PySide6, LGPL-3.0, https://www.qt.io/qt-for-python) draws the window in src/voice_engine/app.py.
+
+The files with the name "example - ....mp3" come from LibriSpeech test-clean (V. Panayotov, G. Chen, D. Povey,
+S. Khudanpur; CC BY 4.0, https://www.openslr.org/12), joined and changed from FLAC to MP3. The two result files
+are conversions by this engine.
+
+tools/other_voices.npz has the voice vectors and the mean content frames of six speakers of VCTK (J. Yamagishi,
+C. Veaux, K. MacDonald; CC BY 4.0, University of Edinburgh, https://doi.org/10.7488/ds/2645). This engine made them
+from 60 seconds of speech of each speaker. tools/train_voice.py uses them. No recording of these speakers is in
+this project.
+
+Measurement only, not part of the engine:
+  VCTK (CC BY 4.0, University of Edinburgh), EdAcc (CC BY-SA 4.0, University of Edinburgh), VoxPopuli
+  (CC0, Meta), GLOBE V2 (CC0, MushanW/GLOBE_V2 on Hugging Face), for the tests with accents. No file of
+  these sets is in this project.
+  LibriSpeech test-clean (CC BY 4.0), WeSpeaker ResNet34 speaker model (Apache-2.0, from the
+  k2-fsa/sherpa-onnx releases), DNSMOS (MIT, microsoft/DNS-Challenge), faster-whisper (MIT).

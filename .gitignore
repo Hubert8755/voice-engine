@@ -1,0 +1,16 @@
+models/
+voices/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+.env
+.env.*
+*.m4a
+*.ogg
+*.wav
+*.mp3
+!example - *.mp3
+dist/
+build/

@@ -1,0 +1,36 @@
+[project]
+name = "voice-engine"
+version = "0.1.0"
+description = "Real-time zero-shot voice conversion on a CPU: give a short clip of a voice, then speak with that voice."
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy>=2.0",
+    "onnxruntime>=1.31",
+    "pyside6-essentials>=6.12.1",
+    "sounddevice>=0.5",
+    "soundfile>=0.13",
+]
+
+[project.scripts]
+voice = "voice_engine.cli:main"
+
+[project.gui-scripts]
+voice-app = "voice_engine.app:main"
+
+[dependency-groups]
+# Quality measurement: speaker similarity and word error rate.
+eval = [
+    "kaldi-native-fbank",
+    "faster-whisper",
+]
+dev = ["pytest"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/voice_engine"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
